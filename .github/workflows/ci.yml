@@ -1,0 +1,44 @@
+# eks-cost-optimizer — by Ayomide Olaniran Timothy (@Ayomide9ja)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e '.[dev]'
+      - name: Run tests
+        run: pytest -q
+      - name: Smoke-test the CLI on the sample snapshot
+        run: |
+          eks-cost-optimizer analyze examples/sample-snapshot.json > /tmp/report.md
+          grep -q "EKS cost report" /tmp/report.md
+          eks-cost-optimizer analyze examples/sample-snapshot.json --format json > /tmp/report.json
+          python -c "import json; d=json.load(open('/tmp/report.json')); assert d['headline_monthly_saving_usd'] > 0"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t eks-cost-optimizer .
+      - name: Run against the sample snapshot
+        run: |
+          docker run --rm -v "$PWD/examples:/data:ro" eks-cost-optimizer \
+            analyze /data/sample-snapshot.json > /tmp/report.md
+          grep -q "idle-node" /tmp/report.md
