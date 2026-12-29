@@ -1,0 +1,21 @@
+{
+  "Statement": [
+    {
+      "Action": [
+        "eks:ListClusters",
+        "eks:DescribeCluster",
+        "eks:ListNodegroups",
+        "eks:DescribeNodegroup",
+        "ec2:DescribeVolumes",
+        "ec2:DescribeSubnets",
+        "elasticloadbalancing:DescribeLoadBalancers",
+        "elasticloadbalancing:DescribeTargetGroups",
+        "elasticloadbalancing:DescribeTargetHealth"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "EksCostOptimizerReadOnly"
+    }
+  ],
+  "Version": "2012-10-17"
+}

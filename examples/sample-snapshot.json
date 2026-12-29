@@ -1,0 +1,155 @@
+{
+  "account_label": "example production account (sample data, no real resources)",
+  "clusters": [
+    {
+      "name": "prod-eks",
+      "nodegroups": [
+        {
+          "azs": [
+            "eu-west-1a",
+            "eu-west-1b"
+          ],
+          "capacity_type": "ON_DEMAND",
+          "desired": 6,
+          "instance_types": [
+            "m5.xlarge"
+          ],
+          "labels": {
+            "env": "prod"
+          },
+          "max": 10,
+          "min": 6,
+          "name": "general"
+        },
+        {
+          "azs": [
+            "eu-west-1a"
+          ],
+          "capacity_type": "ON_DEMAND",
+          "desired": 3,
+          "instance_types": [
+            "m5.large"
+          ],
+          "labels": {
+            "env": "staging"
+          },
+          "max": 5,
+          "min": 1,
+          "name": "staging-workers"
+        }
+      ],
+      "version": "1.30"
+    }
+  ],
+  "generated_at": "2026-12-29",
+  "load_balancers": [
+    {
+      "healthy_targets": 6,
+      "name": "k8s-checkout-api-0example",
+      "type": "network"
+    },
+    {
+      "healthy_targets": 0,
+      "name": "k8s-legacy-portal-0example",
+      "type": "application"
+    }
+  ],
+  "nodes": [
+    {
+      "allocatable_cpu_millicores": 3920,
+      "allocatable_memory_mib": 15360,
+      "cluster": "prod-eks",
+      "instance_type": "m5.xlarge",
+      "name": "ip-10-0-1-11",
+      "nodegroup": "general",
+      "requested_cpu_millicores": 2800,
+      "requested_memory_mib": 9800
+    },
+    {
+      "allocatable_cpu_millicores": 3920,
+      "allocatable_memory_mib": 15360,
+      "cluster": "prod-eks",
+      "instance_type": "m5.xlarge",
+      "name": "ip-10-0-2-12",
+      "nodegroup": "general",
+      "requested_cpu_millicores": 2600,
+      "requested_memory_mib": 9200
+    },
+    {
+      "allocatable_cpu_millicores": 3920,
+      "allocatable_memory_mib": 15360,
+      "cluster": "prod-eks",
+      "instance_type": "m5.xlarge",
+      "name": "ip-10-0-1-13",
+      "nodegroup": "general",
+      "requested_cpu_millicores": 240,
+      "requested_memory_mib": 1100
+    },
+    {
+      "allocatable_cpu_millicores": 3920,
+      "allocatable_memory_mib": 15360,
+      "cluster": "prod-eks",
+      "instance_type": "m5.xlarge",
+      "name": "ip-10-0-2-14",
+      "nodegroup": "general",
+      "requested_cpu_millicores": 700,
+      "requested_memory_mib": 2600
+    }
+  ],
+  "region": "eu-west-1",
+  "volumes": [
+    {
+      "cluster": "prod-eks",
+      "id": "vol-0example00000001",
+      "size_gib": 200,
+      "state": "available",
+      "type": "gp2"
+    },
+    {
+      "cluster": "prod-eks",
+      "id": "vol-0example00000002",
+      "size_gib": 500,
+      "state": "in-use",
+      "type": "gp2"
+    },
+    {
+      "cluster": "prod-eks",
+      "id": "vol-0example00000003",
+      "size_gib": 100,
+      "state": "in-use",
+      "type": "gp3"
+    }
+  ],
+  "workloads": [
+    {
+      "cpu_p95_millicores": 180,
+      "cpu_request_millicores": 1000,
+      "kind": "Deployment",
+      "memory_p95_mib": 520,
+      "memory_request_mib": 2048,
+      "name": "api",
+      "namespace": "checkout",
+      "replicas": 6
+    },
+    {
+      "cpu_p95_millicores": 420,
+      "cpu_request_millicores": 500,
+      "kind": "Deployment",
+      "memory_p95_mib": 800,
+      "memory_request_mib": 1024,
+      "name": "worker",
+      "namespace": "checkout",
+      "replicas": 3
+    },
+    {
+      "cpu_p95_millicores": 300,
+      "cpu_request_millicores": 0,
+      "kind": "Deployment",
+      "memory_p95_mib": 700,
+      "memory_request_mib": 0,
+      "name": "nightly-export",
+      "namespace": "reports",
+      "replicas": 2
+    }
+  ]
+}
